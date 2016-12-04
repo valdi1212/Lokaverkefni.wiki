@@ -5,6 +5,7 @@ Hlutir sem voru framkvæmdir:
 **Windows Server:**
 Það sem var gert:
 Sett upp Domain Kepler Games, Sett upp DHCP, DNS, NAT, Web Server með stuðning fyrir PHP, OU fyrir 4 mismunandi réttindahópa (StandardUsers, Bossman, Programmers, Reviewers) og Security hópa, Custom attributes fyrir notendur sett inn, Hvort Notendur séu loggaðir inn , Boolean $true, $false og KeplerAccessLevel 1-4 eftir hve há réttindin eru, stofnað Games folder á servernum sem allir notendur hafa lesréttindi á til þess að geta keyrt leikina, Login/administration forritið sem var gert í c# ræsist um leið og notandi loggar sig inn, það var gert með að hafa scriptu sem opnar þar forrit við ræsingu, eftir því hvaða réttindi notandinn er með frá 1-4 er mismunandi möguleika fjöldi í forritinu. Einnig var gert scripta sem skannar gagnagrunninn eftir notendum og ef notandi er til í gagnagrunni en ekki til í domain kerfinu þá er hann stofnaður útfrá upplýsingum í gagnagrunninum og fær maður meldingu um það. Einnig var sett upp SQL server á servernum sjálfnum sem var aðgengilegur en til þess að það yrði þægilegra að vinna verkefnið frá vélum óháðum servernum var það fært á phpmyadmin mySQL serverinn. Einnig er serverinn  að hýsa Keplergames.com og er physical skráin PHP. 
+EDIT: Fattaði það ekki síðan fyrr en núna að það væri náttúrulega kúl að láta skriptuna síðan henda út notendunum ef það er búið að deleta þeim úr db að remove-a þá í staðinn svo úr AD en það kemur síðar bara
 
 ***C# Forrit***
 Það sem var gert:
