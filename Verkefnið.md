@@ -1,0 +1,20 @@
+Lokaverkefnið Kepler Games
+Höfundar: Gunnar Valdimarsson og Ólafur Jón Valgeirsson
+
+Hlutir sem voru framkvæmdir:
+**Windows Server:**
+Það sem var gert:
+Sett upp Domain Kepler Games, Sett upp DHCP, DNS, NAT, Web Server með stuðning fyrir PHP, OU fyrir 4 mismunandi réttindahópa (StandardUsers, Bossman, Programmers, Reviewers) og Security hópa, Custom attributes fyrir notendur sett inn, Hvort Notendur séu loggaðir inn , Boolean $true, $false og KeplerAccessLevel 1-4 eftir hve há réttindin eru, stofnað Games folder á servernum sem allir notendur hafa lesréttindi á til þess að geta keyrt leikina, Login/administration forritið sem var gert í c# ræsist um leið og notandi loggar sig inn, það var gert með að hafa scriptu sem opnar þar forrit við ræsingu, eftir því hvaða réttindi notandinn er með frá 1-4 er mismunandi möguleika fjöldi í forritinu. Einnig var gert scripta sem skannar gagnagrunninn eftir notendum og ef notandi er til í gagnagrunni en ekki til í domain kerfinu þá er hann stofnaður útfrá upplýsingum í gagnagrunninum og fær maður meldingu um það. Einnig var sett upp SQL server á servernum sjálfnum sem var aðgengilegur en til þess að það yrði þægilegra að vinna verkefnið frá vélum óháðum servernum var það fært á phpmyadmin mySQL serverinn. Einnig er serverinn  að hýsa Keplergames.com og er physical skráin PHP. 
+
+***C# Forrit***
+Það sem var gert:
+Sett upp C# í windows form og tengt við gagnagrunn, Sett upp loginglugga sem tekur við notendanafni og lykilorði og stemmir það af við notendaupplýsingar í gagnagrunninum og meðtekur hvaða Access level hann er með og opnar viðeigandi möguleika eftir því hvaða réttindi hann hefur. UserInterFace glugginn tekur við eftir að þú loggar þig inn og ef þú ert með Access level 4 þá hefuru þú aðgang af öllum flipunum, UserInterFace er sett upp með tab control kerfi og skiptist í 4 glugga, Games, Reviews, Programmers og Admin Panel, Games tekur á móti öllum er þar datagrid sem skannar leikina og birtir þá að lista, lítið annað er hægt að gera þar nema velja leik og sjá upplýsingar og ýta á run og þá keyrir leikurinn, Reviews er með sömu möguleika og Games nema er með comment fítus þar sem þú getur valið leik og postað commenti um hann og það fer beint í gagnagrunninn, Programmers hafa aðgang að review glugganum ef þeir kjósa að posta en þeir geta einnig bætt við leikjum, ef að forritari hefur gert leik getur hann gert leikinn aðgengilegan og sett hann inn, Admin Panel er síðan bara stjórnborð, það er Access level 4, þeir hafa aðgang af öllum fyrri gluggum og á Admin Síðunni er möguleiki að sjá upplýsingar um allt, einnig bæta nýjum notendum, leikjum, developerum, genre og departments, einnig eru tólin þar til að uppfæra einhvað núþegar í gagnagrunninum ásamt því að eyða úr gagnagrunninum, ef maður þarf síðan eitthvað virkilega sérhæft er Custom Query Gagnagrunnur sem er viljandi stilltur eins og er að geta bara keyrt SELECT skipanir svo ekkert fari í rugl... flestar skipanir í gagnagrunninum eru tengdar við Stored procedures.
+Það sem væri næsta skref:
+Að gera útlitið flottara og bæta við myndum á notendur og leiki, bæta við genres á leikina eins og er eru þeir ekki í notkun og það er alltaf hægt að fínpússa og gera betur...
+
+*** Vefsíða ***
+Það sem var gert:
+Ekki gafst mikill tími til að klára hana, það var hent snögglega í INDEX síðu og tengt við gagnagrunn en ekki var farið í að tengja við commenta töfluna, i raun bara sett upp í hallæri til að sýna fram PHP Web Server á servernum, Næsta skref hefði verið að setja allar undirsíður upp, setja flash leiki á serverinn ásamt því að þú gætir browseað ´eftir ákveðnum leik og fengið lista yfir reviews og þess háttar. 
+
+*** Gagnagrunnur ***
+Settur upp gagnagrunnur á phpmyadmin, búið til töflur fyrir gagnagrunninn og stored procedures fyrir helstu virknina sem tengist c# forritinu, Valdimar gæti útskýrt betur það sem var gert, en Diagram af gagnagrunninum um hvernig Foreign keys og primary keys og hvernig allt tengist og virkar.
